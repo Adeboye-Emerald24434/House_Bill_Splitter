@@ -1,4 +1,3 @@
-
 // Theme Toggle
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.getElementById("themeIcon");
@@ -34,3 +33,15 @@ themeToggle.addEventListener("click", function () {
 
 // Apply saved theme when page loads
 applyTheme();
+
+const userSession = localStorage.getItem("houseBillUsers");
+
+if (!userSession) {
+  window.location.replace("../Login.html");
+}
+const logoutButton = document.getElementById("logoutButton");
+
+logoutButton.addEventListener("click", function () {
+  localStorage.removeItem("houseBillUsers");
+  window.location.replace("../Login.html");
+});
